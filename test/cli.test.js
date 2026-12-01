@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const BIN = new URL('../bin/env-doctor.js', import.meta.url).pathname;
+const BIN = new URL('../bin/airlock.js', import.meta.url).pathname;
 const run = (args) => spawnSync(process.execPath, [BIN, ...args], { encoding: 'utf8' });
 
 function project() {

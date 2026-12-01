@@ -1,9 +1,9 @@
 {
-  "name": "env-doctor",
+  "name": "airlock",
   "version": "0.1.0",
   "description": "Check .env files against their template and against the code that reads them: missing keys, undefined variables, unused keys, real secrets in the repo, duplicates and quoting mistakes.",
   "type": "module",
-  "bin": { "env-doctor": "bin/env-doctor.js" },
+  "bin": { "airlock": "bin/airlock.js" },
   "main": "src/rules.js",
   "files": ["bin", "src", "README.md", "LICENSE"],
   "scripts": { "test": "node --test test/parse.test.js test/rules.test.js test/cli.test.js" },
@@ -11,7 +11,7 @@
   "keywords": ["dotenv", "env", "config", "lint", "secrets", "cli", "devtools"],
   "license": "MIT",
   "author": "Lumio",
-  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-env-doctor.git" },
-  "bugs": { "url": "https://github.com/lumiocraft/lumio-env-doctor/issues" },
-  "homepage": "https://github.com/lumiocraft/lumio-env-doctor#readme"
+  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-airlock.git" },
+  "bugs": { "url": "https://github.com/lumiocraft/lumio-airlock/issues" },
+  "homepage": "https://github.com/lumiocraft/lumio-airlock#readme"
 }

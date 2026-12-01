@@ -4,10 +4,10 @@ import { parseEnv } from '../src/parse.js';
 import { lintEnvFile, compareWithExample, compareWithCode, summarize } from '../src/rules.js';
 import { scanDirectory } from '../src/scan.js';
 
-const HELP = `env-doctor - check .env files, the template and the code that reads them
+const HELP = `airlock - check .env files, the template and the code that reads them
 
 Usage
-  env-doctor [directory] [options]
+  airlock [directory] [options]
 
 With no arguments it looks in the current directory for .env and .env.example.
 
@@ -102,7 +102,7 @@ function main(argv) {
   try {
     envText = readFileSync(envFile, 'utf8');
   } catch (error) {
-    process.stderr.write(`env-doctor: cannot read ${envFile}: ${error.message}\n`);
+    process.stderr.write(`airlock: cannot read ${envFile}: ${error.message}\n`);
     return 2;
   }
 
@@ -142,7 +142,7 @@ function main(argv) {
 
   const order = { error: 0, warning: 1, note: 2 };
   const sorted = [...findings].sort((a, b) => order[a.level] - order[b.level] || (a.line ?? Infinity) - (b.line ?? Infinity));
-  const lines = ['env-doctor 0.1.0', '', `env      ${envFile}`];
+  const lines = ['airlock 0.1.0', '', `env      ${envFile}`];
   if (existsSync(exampleFile)) lines.push(`template ${exampleFile}`);
   if (options.code) lines.push(`code     ${scanned} source file${scanned === 1 ? '' : 's'} scanned`);
 
@@ -167,7 +167,7 @@ function main(argv) {
 }
 
 function fail(message) {
-  process.stderr.write(`env-doctor: ${message}\n\n${HELP}`);
+  process.stderr.write(`airlock: ${message}\n\n${HELP}`);
   process.exit(64);
 }
 

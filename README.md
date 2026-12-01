@@ -1,10 +1,10 @@
-# env-doctor
+# airlock
 
 Check a `.env` file against its template and against the code that actually reads it.
 
-Every project has three sources of truth about configuration and they drift apart: the `.env` on your machine, the `.env.example` in the repo, and the `process.env.X` calls scattered through the source. `env-doctor` reads all three and tells you where they disagree, before a deploy does.
+Every project has three sources of truth about configuration and they drift apart: the `.env` on your machine, the `.env.example` in the repo, and the `process.env.X` calls scattered through the source. `airlock` reads all three and tells you where they disagree, before a deploy does.
 
-![env-doctor checking a small app: two template keys missing, two variables read but never defined, secrets and quoting problems](docs/terminal.png)
+![airlock checking a small app: two template keys missing, two variables read but never defined, secrets and quoting problems](docs/terminal.png)
 
 That is a real run over `examples/app/` in this repo, a small app with a `.env`, a `.env.example` and two source files.
 
@@ -31,8 +31,8 @@ That is a real run over `examples/app/` in this repo, a small app with a `.env`,
 ## Install
 
 ```sh
-npm install -g env-doctor
-npx env-doctor .
+npm install -g airlock
+npx airlock .
 ```
 
 Node 18 or newer. No dependencies.
@@ -40,12 +40,12 @@ Node 18 or newer. No dependencies.
 ## Use
 
 ```sh
-env-doctor                          # .env and .env.example in the current directory
-env-doctor path/to/app              # a project
-env-doctor --env .env.local         # another file
-env-doctor --no-code                # skip the source scan
-env-doctor --fail-on warning        # CI gate
-env-doctor --json
+airlock                          # .env and .env.example in the current directory
+airlock path/to/app              # a project
+airlock --env .env.local         # another file
+airlock --no-code                # skip the source scan
+airlock --fail-on warning        # CI gate
+airlock --json
 ```
 
 | Option | Meaning |
@@ -64,7 +64,7 @@ Exit codes: `0` nothing at or above the fail level, `1` findings at that level, 
 ## In CI
 
 ```yaml
-- run: npx env-doctor . --fail-on error
+- run: npx airlock . --fail-on error
 ```
 
 The source scan reads `.js`, `.mjs`, `.cjs`, `.ts`, `.tsx`, `.jsx` and `.py`, skipping `node_modules`, `.git`, `dist`, `build`, `venv` and similar directories.
@@ -80,8 +80,8 @@ Compared with [dotenv-linter](https://github.com/dotenv-linter/dotenv-linter) (2
 ## Development
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-env-doctor
-cd lumio-env-doctor
+git clone https://github.com/lumiocraft/lumio-airlock
+cd lumio-airlock
 npm test
 ```
 

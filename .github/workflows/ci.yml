@@ -16,4 +16,4 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - name: run it on the example app
-        run: node bin/env-doctor.js examples/app --no-color || true
+        run: node bin/airlock.js examples/app --no-color || true
