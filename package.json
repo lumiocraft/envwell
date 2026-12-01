@@ -11,7 +11,7 @@
   "keywords": ["dotenv", "env", "config", "lint", "secrets", "cli", "devtools"],
   "license": "MIT",
   "author": "Lumio",
-  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-envwell.git" },
-  "bugs": { "url": "https://github.com/lumiocraft/lumio-envwell/issues" },
-  "homepage": "https://github.com/lumiocraft/lumio-envwell#readme"
+  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/envwell.git" },
+  "bugs": { "url": "https://github.com/lumiocraft/envwell/issues" },
+  "homepage": "https://github.com/lumiocraft/envwell#readme"
 }

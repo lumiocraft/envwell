@@ -80,8 +80,8 @@ Compared with [dotenv-linter](https://github.com/dotenv-linter/dotenv-linter) (2
 ## Development
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-envwell
-cd lumio-envwell
+git clone https://github.com/lumiocraft/envwell
+cd envwell
 npm test
 ```
 

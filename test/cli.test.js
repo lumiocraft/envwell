@@ -9,7 +9,7 @@ const BIN = new URL('../bin/envwell.js', import.meta.url).pathname;
 const run = (args) => spawnSync(process.execPath, [BIN, ...args], { encoding: 'utf8' });
 
 function project() {
-  const dir = mkdtempSync(join(tmpdir(), 'envdoctor-'));
+  const dir = mkdtempSync(join(tmpdir(), 'envwell-'));
   mkdirSync(join(dir, 'src'));
   return dir;
 }
