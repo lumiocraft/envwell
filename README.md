@@ -31,8 +31,8 @@ That is a real run over `examples/app/` in this repo, a small app with a `.env`,
 ## Install
 
 ```sh
-npm install -g envwell
-npx envwell .
+npm install -g github:lumiocraft/envwell
+npx github:lumiocraft/envwell .
 ```
 
 Node 18 or newer. No dependencies.
@@ -64,7 +64,7 @@ Exit codes: `0` nothing at or above the fail level, `1` findings at that level, 
 ## In CI
 
 ```yaml
-- run: npx envwell . --fail-on error
+- run: npx github:lumiocraft/envwell . --fail-on error
 ```
 
 The source scan reads `.js`, `.mjs`, `.cjs`, `.ts`, `.tsx`, `.jsx` and `.py`, skipping `node_modules`, `.git`, `dist`, `build`, `venv` and similar directories.
