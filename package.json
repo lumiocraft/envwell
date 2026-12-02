@@ -10,7 +10,7 @@
   "engines": { "node": ">=18" },
   "keywords": ["dotenv", "env", "config", "lint", "secrets", "cli", "devtools"],
   "license": "MIT",
-  "author": "Lumio",
+  "author": "Lumiocraft",
   "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/envwell.git" },
   "bugs": { "url": "https://github.com/lumiocraft/envwell/issues" },
   "homepage": "https://github.com/lumiocraft/envwell#readme"
