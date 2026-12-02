@@ -102,3 +102,7 @@ npm test
 20 tests: the parser (quotes, exports, comments, line numbers, problems), every rule, both comparisons, and the CLI (exit codes, `--json`, `--no-code`, missing files).
 
 MIT licensed.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
