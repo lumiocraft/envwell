@@ -16,8 +16,8 @@ test('strips paired quotes and keeps the value intact', () => {
 });
 
 test('keeps an unquoted value with spaces as-is but marks it unquoted', () => {
-  const parsed = parseEnv('MAIL=Lumio Support <s@example.com>\n');
-  assert.equal(parsed.entries[0].value, 'Lumio Support <s@example.com>');
+  const parsed = parseEnv('MAIL=Acme Support <s@example.com>\n');
+  assert.equal(parsed.entries[0].value, 'Acme Support <s@example.com>');
   assert.equal(parsed.entries[0].quoted, false);
 });
 

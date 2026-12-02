@@ -8,6 +8,20 @@ Every project has three sources of truth about configuration and they drift apar
 
 That is a real run over `examples/app/` in this repo, a small app with a `.env`, a `.env.example` and two source files.
 
+## How it works, step by step
+
+**1. The problem.** Three files that should agree and do not: the `.env` has a lowercase `api_key` and a real-looking Stripe key, the template promises `REDIS_URL` and `FEATURE_FLAGS` that the `.env` never sets, and the code reads `STRIPE_WEBHOOK_SECRET` that is defined nowhere.
+
+![The .env, the template and the code that reads them](docs/1-problem.png)
+
+**2. Run it as a CI gate.** `envwell . --fail-on error` finds the 4 errors and exits with code 1, so the pipeline stops before a deploy does.
+
+![envwell as a CI gate, exit code 1](docs/2-ci-gate.png)
+
+**3. The result.** After the keys are added, quoted and sorted, the same command reports no errors and exits 0. What is left are advisory warnings and notes.
+
+![After the fix: 0 errors, exit code 0](docs/3-result.png)
+
 ## What it finds
 
 **Between `.env` and `.env.example`**
@@ -24,7 +38,7 @@ That is a real run over `examples/app/` in this repo, a small app with a `.env`,
 
 - `duplicate-key`: defined twice; the last one silently wins
 - `lowercase-key`: `api_key` instead of `API_KEY`
-- `unquoted-value-with-spaces`: `SMTP_FROM=Lumio Support <s@example.com>` loses everything after the first space in some loaders
+- `unquoted-value-with-spaces`: `SMTP_FROM=Acme Support <s@example.com>` loses everything after the first space in some loaders
 - `possible-secret`: a value that looks like a real key, token or password sitting in a file that is not a template
 - `empty-value`, `unclosed-quote`, `not-a-pair`, `no-trailing-newline`, `blank-lines`, `unordered-keys`
 
