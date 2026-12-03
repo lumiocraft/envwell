@@ -8,6 +8,22 @@ Every project has three sources of truth about configuration and they drift apar
 
 That is a real run over `examples/app/` in this repo, a small app with a `.env`, a `.env.example` and two source files.
 
+## Start here
+
+1. Install it:
+
+   ```sh
+   npm install -g github:lumiocraft/envwell
+   ```
+
+2. Run it in a project that has a `.env` and a `.env.example`:
+
+   ```sh
+   envwell
+   ```
+
+3. It reports the keys that disagree across the file, the template and the code that reads them. Pass a path to check another directory.
+
 ## How it works, step by step
 
 **1. The problem.** Three files that should agree and do not: the `.env` has a lowercase `api_key` and a real-looking Stripe key, the template promises `REDIS_URL` and `FEATURE_FLAGS` that the `.env` never sets, and the code reads `STRIPE_WEBHOOK_SECRET` that is defined nowhere.
